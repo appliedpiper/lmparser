@@ -1,0 +1,24 @@
+{
+  "name":"lmparser",
+  "version":"1.0.0",
+  "description":"A parser for FlexLM license log files.",
+  "main":"dist/lmParser.js",
+  "author":"Eli Scott",
+  "license":"MIT", 
+  "packageManager": "pnpm@10.12.4",
+  "scripts": {
+    "test": "jest",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "luxon": "^3.7.1",
+    "typescript": "^5.8.3"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/luxon": "^3.6.2",
+    "@types/node": "^24.0.10",
+    "jest": "^30.0.5",
+    "ts-jest": "^29.4.0"
+  }
+}
