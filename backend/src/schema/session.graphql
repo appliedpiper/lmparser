@@ -1,0 +1,58 @@
+"Details about a User's license session."
+type LicenseSession {
+  "Session ID"
+  id: ID!
+  "# Foreign Key to LicenseServerInfo"
+  serverId: ID!
+  "User associated with the session"
+  user: String!
+  "Feature accessed during the session"
+  feature: String!
+  "Hostname from which the session was initiated"
+  host: String!
+  "Background process managing the license session"
+  vendor: String
+  "License Server managing the session"
+  server: LicenseServerInfo!  # bidirectional resolver
+  "ISO timestamp. Time when the license was checked out"
+  checkoutTime: String
+  "Time when the license was checked back in. Not all sessions are closed."
+  checkinTime: String
+  "Duration of the session in seconds"
+  durationSeconds: Int
+  "Session does not have a corresponding IN event"
+  openSession: Boolean!
+  "DENIED and UNSUPPORTED event"
+  rejectedEvent: Boolean
+  "IN event without an OUT event"
+  unmatchedEvent: Boolean
+  "Error message associated with the session, if any"
+  message: String
+}
+
+input LicenseSessionInput {
+  # Link to existing License Server
+  serverId: ID!
+  "User associated with the session"
+  user: String!
+  "Feature accessed during the session"
+  feature: String!
+  "Hostname from which the session was initiated"
+  host: String!
+  "Background process managing the license session"
+  vendor: String
+  "ISO timestamp. Time when the license was checked out"
+  checkoutTime: String
+  "Time when the license was checked back in. Not all sessions are closed."
+  checkinTime: String
+  "Duration of the session in seconds"
+  durationSeconds: Int
+  "Session does not have a corresponding IN event"
+  openSession: Boolean
+  "DENIED and UNSUPPORTED event"
+  rejectedEvent: Boolean
+  "IN event without an OUT event"
+  unmatchedEvent: Boolean
+  "Error message associated with the session, if any"
+  message: String
+}

@@ -1,0 +1,5 @@
+type Mutation {
+  addServer(serverInfo: LicenseServerInfoInput!): LicenseServerInfo!
+  addSession(session: LicenseSessionInput!): LicenseSession!
+  addSessions(sessions: [LicenseSessionInput!]!): [LicenseSession!]!
+}

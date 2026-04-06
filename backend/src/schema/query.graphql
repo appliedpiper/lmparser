@@ -1,0 +1,10 @@
+type Query {
+  "Retrieve all License Servers"
+  servers: [LicenseServerInfo!]!
+  "Retrieve a specific License Server by ID"
+  server(id: ID!): LicenseServerInfo
+  "Retrieve all License Sessions"
+  sessions: [LicenseSession!]!
+  "Retrieve a specific License Session by ID"
+  session(id: ID!): LicenseSession
+}

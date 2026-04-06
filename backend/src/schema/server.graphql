@@ -1,0 +1,38 @@
+"# GraphQL schema for License Server Information"
+type LicenseServerInfo {
+  "License Server ID"
+  id: ID!
+  "License Server Start Time in ISO format"
+  startTime: String!
+  "License Server Version"
+  serverVersion: String!
+  "License Server Hostname"
+  serverHost: String!
+  "License Server Port"
+  licensePort: Int!
+  "Vendor Daemon Port"
+  vendorDaemonPort: Int
+  "License Server Time Zone"
+  serverTimeZone: String!
+  "All Available features present on the License Server"
+  features: [String!]!
+  "Sessions managed by this License Server"
+  sessions: [LicenseSession!]!
+}
+
+input LicenseServerInfoInput {
+  "License Server Start Time in ISO format"
+  startTime: String!
+  "License Server Version"
+  serverVersion: String!
+  "License Server Hostname"
+  serverHost: String!
+  "License Server Port"
+  licensePort: Int!
+  "Vendor Daemon Port"
+  vendorDaemonPort: Int
+  "License Server Time Zone"
+  serverTimeZone: String!
+  "All Available features present on the License Server"
+  features: [String!]!
+}
